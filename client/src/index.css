@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #B99AEF #F8F6FF;
+    scrollbar-width: thin;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F8F6FF;
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(233, 223, 255, 0.85), transparent 40%),
+      radial-gradient(circle at 92% 10%, rgba(223, 175, 203, 0.35), transparent 36%);
+    color: #393047;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    color: #393047;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #B99AEF;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-3xl border border-lavender-300/60 bg-white shadow-card transition-all duration-300;
+  }
+
+  .surface-card-hover {
+    @apply surface-card hover:-translate-y-1 hover:border-lilac/80 hover:shadow-soft-hover;
+  }
+
+  .surface-soft {
+    @apply rounded-3xl border border-lavender-300/50 bg-lavender-100/65;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-lilac px-5 py-2.5 text-sm font-semibold text-plum shadow-soft transition-all duration-200 hover:bg-lilac-600 hover:text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-plum px-5 py-2.5 text-sm font-semibold text-offwhite shadow-soft transition-all duration-200 hover:bg-plum-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-lavender-300 bg-white px-5 py-2.5 text-sm font-semibold text-plum transition-all duration-200 hover:border-lilac hover:bg-lavender-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-plum-700 transition-colors hover:bg-lavender/70 hover:text-plum;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-lavender-300 bg-white px-4 py-2.5 text-sm text-plum placeholder-plum-400 transition-all duration-200 focus:border-lilac-600 focus:ring-2 focus:ring-lilac/30 focus:outline-none;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-lavender px-3 py-1 text-xs font-semibold text-plum;
+  }
+}
+
+/* Native <dialog> modal animations */
+dialog.evento-dialog {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+dialog.evento-dialog::backdrop {
+  background: rgba(57, 48, 71, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+dialog.evento-dialog[open] {
+  animation: fadeInUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-enter {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #393047 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
